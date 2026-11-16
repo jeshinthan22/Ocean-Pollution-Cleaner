@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Ocean Pollution Cleaner | Home</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+<div class="ocean">
+
+  <!-- Sunlight -->
+  <div class="sun-rays"></div>
+
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Swimming Animals -->
+  <div class="swimmer fish-one">
+    <span>🐠</span>
+  </div>
+
+  <div class="swimmer fish-two reverse">
+    <span>🐟</span>
+  </div>
+
+  <div class="swimmer fish-three">
+    <span>🐡</span>
+  </div>
+
+  <div class="swimmer dolphin">
+    <span>🐬</span>
+  </div>
+
+  <div class="swimmer turtle reverse">
+    <span>🐢</span>
+  </div>
+
+  <div class="swimmer fish-four reverse">
+    <span>🐠</span>
+  </div>
+
+  <div class="swimmer fish-five">
+    <span>🐟</span>
+  </div>
+
+  <div class="swimmer fish-six reverse">
+    <span>🐡</span>
+  </div>
+
+  <div class="swimmer fish-seven">
+    <span>🐠</span>
+  </div>
+
+  <div class="swimmer fish-eight reverse">
+    <span>🐟</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+
+    <div class="nav-logo">
+      🌊 OCEAN GAME
+    </div>
+
+    <div class="nav-player">
+      <span class="online-dot"></span>
+      <span id="navUsername">Player</span>
+    </div>
+
+  </nav>
+
+  <!-- Main Home Content -->
+  <main class="home-content">
+
+    <header class="game-brand">
+
+      <div class="brand-icon">🌊</div>
+
+      <h1>OCEAN</h1>
+
+      <h2>POLLUTION CLEANER</h2>
+
+      <p>
+        SAVE THE OCEAN • SAVE MARINE LIFE
+      </p>
+
+    </header>
+
+    <!-- Welcome -->
+    <section class="welcome-card">
+
+      <div class="welcome-icon">🐠</div>
+
+      <h2>
+        Welcome,
+        <span id="playerName">Player</span>!
+      </h2>
+
+      <p>
+        Are you ready to clean the ocean,
+        save marine animals and discover
+        hidden treasures?
+      </p>
+
+    </section>
+
+    <!-- Game Menu -->
+    <section class="game-menu">
+
+      <button
+        type="button"
+        class="play-btn"
+        id="playBtn">
+
+        <span>▶</span>
+        PLAY GAME
+
+      </button>
+
+      <div class="menu-grid">
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="leaderboardBtn">
+
+          <span class="menu-icon">🏆</span>
+          <span>LEADERBOARD</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="howToPlayBtn">
+
+          <span class="menu-icon">📖</span>
+          <span>HOW TO PLAY</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="profileBtn">
+
+          <span class="menu-icon">👤</span>
+          <span>MY PROFILE</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn logout-btn"
+          id="logoutBtn">
+
+          <span class="menu-icon">🚪</span>
+          <span>LOGOUT</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <p class="bottom-message">
+      🐚 Every piece of trash you collect
+      makes the ocean cleaner! 🐚
+    </p>
+
+  </main>
+
+  <!-- Treasure Box -->
+  <div class="treasure-container">
+
+    <img
+      src="images/treasure-box.png"
+      alt="Treasure Chest"
+      class="treasure-image">
+
+    <div class="treasure-glow"></div>
+
+  </div>
+
+  <!-- Ocean Floor -->
+  <div class="seabed">
+    <div class="plants" id="plants"></div>
+    <div class="sand"></div>
+  </div>
+
+  <!-- How To Play Popup -->
+  <div class="modal" id="howToPlayModal" hidden>
+
+    <div class="modal-card">
+
+      <button
+        class="close-modal"
+        id="closeModal"
+        type="button"
+        aria-label="Close">×</button>
+
+      <h2>📖 HOW TO PLAY</h2>
+
+      <p>🐠 Move your mouse to control the fish.</p>
+
+      <p>🗑️ Collect ocean garbage to earn 5 points.</p>
+
+      <p>⚡ At 30 points, collect the ×2 speed boost.</p>
+
+      <p>🎁 At 100 points, unlock the treasure puzzle.</p>
+
+      <p>🦈 Avoid the killer fish!</p>
+
+      <button
+        class="modal-play"
+        id="modalPlayBtn"
+        type="button">
+        ▶ START GAME
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+     LEADERBOARD POPUP
+===================================== -->
+<div class="modal" id="leaderboardModal" hidden>
+  <div class="modal-card stats-modal">
+
+    <button
+      type="button"
+      class="close-modal"
+      id="closeLeaderboard"
+      aria-label="Close leaderboard">×</button>
+
+    <h2>🏆 LEADERBOARD</h2>
+    <p class="stats-subtitle">
+      Top Ocean Cleaners
+    </p>
+
+    <div class="leaderboard-table-wrap">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Score</th>
+            <th>🎁</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr>
+            <td colspan="4">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button
+      type="button"
+      class="modal-play"
+      id="refreshLeaderboard">
+      ↻ REFRESH
+    </button>
+
+  </div>
+</div>
+
+<!-- =====================================
+     MY PROFILE POPUP
+===================================== -->
+<div class="modal" id="profileModal" hidden>
+  <div class="modal-card stats-modal">
+
+    <button
+      type="button"
+      class="close-modal"
+      id="closeProfile"
+      aria-label="Close profile">×</button>
+
+    <div class="profile-avatar">🐠</div>
+
+    <h2>👤 MY PROFILE</h2>
+
+    <h3 id="profileUsername">Player</h3>
+
+    <p class="stats-subtitle">
+      Ocean Pollution Cleaner
+    </p>
+
+    <div class="profile-stats">
+
+      <div class="profile-stat">
+        <span>🏆</span>
+        <strong id="profileBestScore">0</strong>
+        <small>BEST SCORE</small>
+      </div>
+
+      <div class="profile-stat">
+        <span>🎮</span>
+        <strong id="profileGames">0</strong>
+        <small>GAMES PLAYED</small>
+      </div>
+
+      <div class="profile-stat">
+        <span>🎁</span>
+        <strong id="profileTreasures">0</strong>
+        <small>TREASURE BOXES</small>
+      </div>
+
+      <div class="profile-stat">
+        <span>⭐</span>
+        <strong id="profileTotalScore">0</strong>
+        <small>TOTAL POINTS</small>
+      </div>
+
+    </div>
+
+    <p id="profileMessage"></p>
+
+    <button
+      type="button"
+      class="modal-play"
+      id="profilePlayBtn">
+      ▶ PLAY GAME
+    </button>
+
+  </div>
+</div>
+
+  <script src="home.js"></script>
+
+</div>
+</body>
+</html>

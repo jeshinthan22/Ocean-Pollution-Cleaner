@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Ocean Pollution Cleaner — Realistic 2D</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<canvas id="ocean"></canvas>
+
+<header class="hud">
+  <div class="pill">⭐ <span id="score">0</span></div>
+  <div class="pill" id="hearts">❤️❤️❤️</div>
+  <div class="pill">
+    🌊 <span id="zone">Coral Reef</span>
+  </div>
+  <div class="pill boost" id="boostStatus">
+    ⚡ Boost at 30
+  </div>
+  <button id="pauseBtn">⏸ Pause</button>
+  <button id="homeBtn">⌂ Home</button>
+</header>
+
+<div class="hint" id="hint">
+  Move your mouse or finger to swim •
+  Collect trash • Avoid the shark
+</div>
+
+<div class="overlay" id="startOverlay">
+  <section class="panel">
+    <h1>OCEAN POLLUTION CLEANER</h1>
+    <p>
+      Explore the ocean, collect pollution
+      and survive the shark.
+    </p>
+    <p>
+      🗑️ +5 points &nbsp;
+      ❤️ 3 lives &nbsp;
+      ⚡ Boost every 30 points
+    </p>
+    <button id="startBtn" class="primary">
+      ▶ START GAME
+    </button>
+  </section>
+</div>
+
+<div class="overlay hidden" id="puzzleOverlay">
+  <section class="panel">
+    <h2>🏴‍☠️ Treasure Challenge</h2>
+    <p>Count the fish below:</p>
+    <div id="fishPuzzle" class="fish-puzzle"></div>
+
+    <label for="answer">How many fish?</label>
+    <input
+      id="answer"
+      type="number"
+      min="1"
+      max="15"
+      inputmode="numeric"
+    >
+
+    <button id="answerBtn" class="primary">
+      SUBMIT ANSWER
+    </button>
+    <p id="puzzleMessage"></p>
+  </section>
+</div>
+
+<div class="overlay hidden" id="gameOverOverlay">
+  <section class="panel">
+    <h1>GAME OVER</h1>
+    <p>
+      Your score:
+      <strong id="finalScore">0</strong>
+    </p>
+    <button id="restartBtn" class="primary">
+      ↻ PLAY AGAIN
+    </button>
+    <button id="backBtn">⌂ HOME</button>
+  </section>
+</div>
+
+<script src="game.js" defer></script>
+</body>
+</html>

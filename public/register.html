@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Ocean Pollution Cleaner | Register</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="ocean">
+
+  <div class="sun-rays"></div>
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Swimming Animals -->
+  <div class="swimmer fish-one"><span>🐠</span></div>
+  <div class="swimmer fish-two reverse"><span>🐟</span></div>
+  <div class="swimmer fish-three"><span>🐡</span></div>
+  <div class="swimmer dolphin"><span>🐬</span></div>
+  <div class="swimmer turtle reverse"><span>🐢</span></div>
+  <div class="swimmer fish-four reverse"><span>🐠</span></div>
+  <div class="swimmer fish-five"><span>🐟</span></div>
+  <div class="swimmer fish-six reverse"><span>🐡</span></div>
+  <div class="swimmer fish-seven"><span>🐠</span></div>
+  <div class="swimmer fish-eight reverse"><span>🐟</span></div>
+  <div class="swimmer fish-nine"><span>🐠</span></div>
+  <div class="swimmer fish-ten reverse"><span>🐡</span></div>
+
+  <main class="content">
+
+    <header class="brand">
+
+      <div class="brand-top">
+        
+        <h1>OCEAN</h1>
+      </div>
+
+      <div class="brand-bottom">
+        POLLUTION CLEANER
+      </div>
+
+      <p>CLEAN THE OCEAN • TREASURE HUNT</p>
+
+    </header>
+
+    <section class="login-card">
+
+      <div class="card-heading">
+        <div class="player-icon">♙</div>
+        <h2>PLAYER REGISTER</h2>
+      </div>
+
+      <form id="registerForm">
+
+        <label for="username">USERNAME</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Create username"
+          maxlength="50"
+          autocomplete="username"
+          required
+        >
+
+        <label for="email">EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">PASSWORD</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Create password"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirmPassword">
+          CONFIRM PASSWORD
+        </label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit" class="login-btn">
+          ▶ &nbsp; CREATE ACCOUNT
+        </button>
+
+      </form>
+
+      <p id="message" aria-live="polite"></p>
+
+      <div class="register-row">
+        <span>Already have an account?</span>
+        <a href="login.html">LOGIN</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Treasure Box -->
+  <div class="treasure-container">
+
+    <img
+      src="images/treasure-box.png"
+      alt="Treasure Box"
+      class="treasure-image"
+    >
+
+    <div class="treasure-glow"></div>
+
+  </div>
+
+  <!-- Ocean Floor -->
+  <div class="seabed">
+    <div class="plants" id="plants"></div>
+    <div class="sand"></div>
+  </div>
+
+</div>
+
+<script src="register.js"></script>
+
+</body>
+</html>

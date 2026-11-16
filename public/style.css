@@ -1,0 +1,731 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Outfit", Arial, sans-serif;
+  color: white;
+  background: #003c80;
+}
+
+/* OCEAN BACKGROUND */
+
+.ocean {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 55px 20px 140px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(178, 250, 255, 0.85),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #07b8e5 0%,
+      #078bc9 30%,
+      #006bb2 60%,
+      #003c80 100%
+    );
+}
+
+/* SUN RAYS */
+
+.sun-rays {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  background: repeating-conic-gradient(
+    from 250deg at 50% -20%,
+    transparent 0deg 10deg,
+    rgba(255,255,255,0.2) 11deg 13deg,
+    transparent 15deg 25deg
+  );
+
+  opacity: 0.55;
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    #000 0%,
+    transparent 80%
+  );
+}
+
+/* MAIN CONTENT */
+
+.content {
+  position: relative;
+  z-index: 10;
+
+  width: min(100%, 470px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* GAME TITLE */
+
+.brand {
+  text-align: center;
+  width: 100%;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.wave-icon {
+  font-size: 45px;
+  color: #b7ffff;
+  text-shadow: 0 0 20px #8affff;
+}
+
+.brand h1 {
+  font-size: clamp(55px, 9vw, 90px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -3px;
+
+  text-shadow: 0 5px 15px rgba(0, 44, 92, 0.3);
+}
+
+.brand-bottom {
+  margin-top: 6px;
+
+  font-size: clamp(22px, 4vw, 37px);
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  color: #5effee;
+
+  text-shadow: 0 3px 10px rgba(0, 60, 100, 0.5);
+}
+
+.brand p {
+  margin-top: 13px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+
+  color: #e2ffff;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+  width: 100%;
+  padding: 30px 34px;
+
+  border: 2px solid rgba(111, 241, 255, 0.75);
+  border-radius: 25px;
+
+  background: rgba(0, 50, 116, 0.77);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 18px 45px rgba(0, 26, 77, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin-bottom: 25px;
+}
+
+.player-icon {
+  font-size: 36px;
+  color: #7ffff4;
+}
+
+.card-heading h2 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* INPUTS */
+
+#loginForm label,
+#registerForm label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #b9f7ff;
+}
+
+#loginForm input,
+#registerForm input {
+  width: 100%;
+  height: 49px;
+  padding: 0 16px;
+  margin-bottom: 20px;
+  border: 2px solid rgba(148,237,255,0.5);
+  border-radius: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  background: rgba(255,255,255,0.95);
+  color: #14345c;
+}
+
+#registerForm input:focus {
+  border-color: #45f7e2;
+  box-shadow: 0 0 0 3px rgba(69,247,226,0.2);
+}
+
+#loginForm input:focus {
+  border-color: #45f7e2;
+  box-shadow: 0 0 0 3px rgba(69,247,226,0.2);
+}
+
+#loginForm input::placeholder {
+  color: #8495a6;
+}
+
+/* PASSWORD FIELD */
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 55px !important;
+}
+
+.eye-button {
+  position: absolute;
+  top: 0;
+  right: 5px;
+
+  height: 49px;
+  width: 45px;
+
+  border: none;
+  background: transparent;
+
+  color: #42637d;
+  font-size: 21px;
+
+  cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+  display: block;
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    135deg,
+    #78e52b,
+    #0cae4c
+  );
+
+  color: white;
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 0 #087b38;
+
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.login-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.login-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #087b38;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* LOGIN MESSAGE */
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #ffe48d;
+}
+
+#message:empty {
+  display: none;
+}
+
+/* REGISTER */
+
+.register-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 20px;
+
+  font-size: 14px;
+}
+
+.register-row span {
+  color: #d3efff;
+}
+
+.register-row a {
+  color: #70ffda;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.register-row a:hover {
+  text-decoration: underline;
+}
+
+/* SWIMMING ANIMALS */
+
+.swimmer {
+  position: absolute;
+  z-index: 2;
+
+  left: -150px;
+
+  pointer-events: none;
+  user-select: none;
+
+  animation: swimRight var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.swimmer span {
+  display: block;
+  font-size: var(--size);
+  line-height: 1;
+
+  animation: floatRight 3s ease-in-out infinite;
+}
+
+.swimmer.reverse {
+  left: auto;
+  right: -150px;
+
+  animation-name: swimLeft;
+}
+
+.swimmer.reverse span {
+  animation-name: floatLeft;
+}
+
+/* FISH POSITIONS */
+
+.fish-one {
+  top: 15%;
+  --size: 65px;
+  --duration: 18s;
+  --delay: -6s;
+}
+
+.fish-two {
+  top: 33%;
+  --size: 60px;
+  --duration: 23s;
+  --delay: -13s;
+}
+
+.fish-three {
+  top: 70%;
+  --size: 55px;
+  --duration: 20s;
+  --delay: -9s;
+}
+
+.fish-four {
+  top: 50%;
+  --size: 50px;
+  --duration: 19s;
+  --delay: -8s;
+}
+
+.fish-five {
+  top: 85%;
+  --size: 45px;
+  --duration: 26s;
+  --delay: -15s;
+}
+
+.fish-six {
+  top: 22%;
+  --size: 50px;
+  --duration: 21s;
+  --delay: -11s;
+}
+
+.fish-seven {
+  top: 58%;
+  --size: 45px;
+  --duration: 17s;
+  --delay: -5s;
+}
+
+.fish-eight {
+  top: 77%;
+  --size: 48px;
+  --duration: 24s;
+  --delay: -18s;
+}
+
+.fish-nine {
+  top: 40%;
+  --size: 42px;
+  --duration: 20s;
+  --delay: -16s;
+}
+
+.fish-ten {
+  top: 92%;
+  --size: 45px;
+  --duration: 28s;
+  --delay: -20s;
+}
+
+/* DOLPHIN */
+
+.dolphin {
+  top: 10%;
+  --size: 95px;
+  --duration: 27s;
+  --delay: -15s;
+}
+
+/* TURTLE */
+
+.turtle {
+  top: 65%;
+  --size: 80px;
+  --duration: 33s;
+  --delay: -21s;
+}
+
+/* MOVEMENT */
+
+@keyframes swimRight {
+  from {
+    left: -150px;
+  }
+  to {
+    left: calc(100% + 150px);
+  }
+}
+
+@keyframes swimLeft {
+  from {
+    right: -150px;
+  }
+  to {
+    right: calc(100% + 150px);
+  }
+}
+
+@keyframes floatRight {
+  0%, 100% {
+    transform: translateY(0) scaleX(-1) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-20px) scaleX(-1) rotate(5deg);
+  }
+}
+
+@keyframes floatLeft {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-20px) scaleX(1) rotate(5deg);
+  }
+}
+
+/* BUBBLES */
+
+.bubbles {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+
+  bottom: -40px;
+  left: var(--left);
+
+  width: var(--size);
+  height: var(--size);
+
+  border: 2px solid rgba(230,255,255,0.6);
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.06);
+
+  box-shadow:
+    inset -3px -3px 6px rgba(255,255,255,0.15);
+
+  animation: bubbleRise var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-115vh);
+    opacity: 0;
+  }
+}
+
+/* TREASURE BOX */
+
+.treasure-container {
+  position: absolute;
+  z-index: 4;
+
+  right: 5%;
+  bottom: 30px;
+
+  width: 330px;
+  height: 310px;
+
+  animation: treasureFloat 4s ease-in-out infinite;
+}
+
+.treasure-image {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,0.3));
+}
+
+.treasure-glow {
+  position: absolute;
+
+  top: 30%;
+  left: 15%;
+
+  width: 70%;
+  height: 55%;
+
+  border-radius: 50%;
+
+  background: rgba(255, 211, 65, 0.4);
+  filter: blur(25px);
+
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes treasureFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* SEABED */
+
+.seabed {
+  position: absolute;
+  z-index: 3;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 125px;
+
+  pointer-events: none;
+}
+
+.plants {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+
+  padding: 0 10px 17px;
+}
+
+.plant {
+  display: inline-block;
+
+  font-size: var(--size);
+  line-height: 1;
+
+  transform-origin: bottom;
+
+  animation: plantSway var(--duration)
+    ease-in-out infinite alternate;
+}
+
+@keyframes plantSway {
+  from {
+    transform: rotate(-10deg);
+  }
+
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+.sand {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 24px;
+
+  background: linear-gradient(
+    #ffe0a1,
+    #e6b66c
+  );
+
+  border-radius: 50% 50% 0 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .ocean {
+    padding: 45px 18px 125px;
+  }
+
+  .content {
+    gap: 22px;
+  }
+
+  .brand h1 {
+    font-size: 58px;
+  }
+
+  .brand-bottom {
+    font-size: 23px;
+  }
+
+  .brand p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .login-card {
+    padding: 25px 22px;
+  }
+
+  .treasure-container {
+    width: 95px;
+    height: 90px;
+    right: 2%;
+  }
+
+  .seabed {
+    height: 90px;
+  }
+
+  .plant:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swimmer,
+  .swimmer span,
+  .bubble,
+  .plant,
+  .treasure-container,
+  .treasure-glow {
+    animation: none;
+  }
+}
