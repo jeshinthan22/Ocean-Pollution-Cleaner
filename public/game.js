@@ -2,9 +2,6 @@
 (() => {
 "use strict";
 
-// ==========================================
-// OCEAN POLLUTION CLEANER - COMPLETE GAME
-// ==========================================
 
 const canvas = document.getElementById("ocean");
 const ctx = canvas.getContext("2d");
@@ -89,9 +86,7 @@ const zones = [
   "Shipwreck Waters"
 ];
 
-// ==========================================
 // CANVAS SETUP
-// ==========================================
 
 function resize() {
   W = window.innerWidth;
@@ -111,9 +106,9 @@ function resize() {
 window.addEventListener("resize", resize);
 resize();
 
-// ==========================================
+
 // HELPERS
-// ==========================================
+
 
 function rand(x, y, n = 0) {
   const value = Math.sin(
@@ -558,9 +553,7 @@ function updateSharks(dt) {
   }
 }
 
-// ==========================================
-// RESET GAME
-// ==========================================
+// RESET GAME fish place iku change pannum
 
 function reset() {
   puzzleRequest++;
@@ -581,7 +574,7 @@ function reset() {
 
   completedTreasures = 0;
 
-// Game start ஆகும்போதே 1 Killer Fish
+// Game starts with 1 Killer Fish
 sharks = [{
   x: player.x + 650,
   y: player.y + 160,
@@ -632,9 +625,9 @@ sharks = [{
   updateHUD();
 }
 
-// ==========================================
-// HUD
-// ==========================================
+
+// HUD screen la heart score speed show pannum
+
 
 function updateHUD() {
   $("score").textContent = score;
@@ -667,9 +660,8 @@ function updateHUD() {
     paused ? "▶ Resume" : "⏸ Pause";
 }
 
-// ==========================================
 // GARBAGE GENERATION
-// ==========================================
+
 
 function getChunk(cx, cy) {
   const key = `${cx},${cy}`;
@@ -735,9 +727,9 @@ function nearby() {
   return result;
 }
 
-// ==========================================
-// PARTICLES AND COLLECTION EFFECTS
-// ==========================================
+
+// PARTICLES AND COLLECTION EFFECTS 
+
 
 function spawnEffect(x, y, points = 5) {
   if (points > 0) {
@@ -829,9 +821,9 @@ function drawEffects() {
   ctx.restore();
 }
 
-// ==========================================
+
 // SPEED BOOST
-// ==========================================
+
 
 function spawnBoost() {
   if (
@@ -879,9 +871,9 @@ function updateBoost(dt) {
   }
 }
 
-// ==========================================
+
 // TREASURE BOX
-// ==========================================
+
 
 function spawnTreasure() {
   if (
@@ -922,9 +914,9 @@ function addPoints(points) {
   updateHUD();
 }
 
-// ==========================================
+
+
 // FISH API PUZZLE
-// ==========================================
 
 function showFallbackPuzzle() {
   puzzleAnswer =
@@ -1109,9 +1101,9 @@ function submitPuzzle() {
   }
 }
 
-// ==========================================
+
 // MYSQL SCORE SAVING
-// ==========================================
+
 
 async function saveGameScore() {
 
@@ -1262,9 +1254,8 @@ function update(dt, time) {
   updateHUD();
 }
 
-// ==========================================
 // OCEAN BACKGROUND
-// ==========================================
+
 
 function drawBackground(time) {
   const gradient = ctx.createLinearGradient(
@@ -1351,9 +1342,9 @@ function drawBackground(time) {
   ctx.restore();
 }
 
-// ==========================================
+
 // WATER BUBBLES
-// ==========================================
+
 
 const waterBubbles = Array.from(
   { length: 110 },
@@ -1806,9 +1797,9 @@ function draw(time) {
   }
 }
 
-// ==========================================
+
 // GAME OVER
-// ==========================================
+
 
 function endGame() {
   if (!running) return;
@@ -1911,12 +1902,11 @@ $("answer").addEventListener(
   }
 );
 
-// ==========================================
-// START GAME
-// ==========================================
+// start game
 
 createSoundButton();
 reset();
 requestAnimationFrame(frame);
 
 })();
+

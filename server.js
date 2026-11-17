@@ -1,11 +1,6 @@
 
 "use strict";
 
-// ==========================================
-// OCEAN POLLUTION CLEANER - SERVER.JS
-// Login + Register + MySQL + Fish API
-// Score Saving + Leaderboard
-// ==========================================
 
 // Load Environment Variables
 require("dotenv").config();
@@ -27,9 +22,9 @@ const app = express();
 // Server Port
 const PORT = Number(process.env.PORT) || 3002;
 
-// ==========================================
+
 // MIDDLEWARE
-// ==========================================
+
 
 app.use(cors());
 
@@ -41,16 +36,15 @@ app.use(
   })
 );
 
-// ==========================================
 // FISH API INTEGRATION
-// ==========================================
+
 
 // Connect Fish API route
 require("./fish-api-route")(app);
 
-// ==========================================
+
 // FRONTEND STATIC FILES
-// ==========================================
+
 
 app.use(
   express.static(
@@ -58,9 +52,9 @@ app.use(
   )
 );
 
-// ==========================================
+
 // MAIN PAGE - LOGIN
-// ==========================================
+
 
 app.get("/", (req, res) => {
 
@@ -68,9 +62,9 @@ app.get("/", (req, res) => {
 
 });
 
-// ==========================================
-// DATABASE CONNECTION TEST
-// ==========================================
+
+// DATABASE CONNECTION test pannura code
+
 
 app.get("/api/test-db", async (req, res) => {
 
@@ -102,9 +96,9 @@ app.get("/api/test-db", async (req, res) => {
 
 });
 
-// ==========================================
+
 // THREE.JS STATIC FILES
-// ==========================================
+
 
 app.use(
   "/vendor/three",
@@ -117,15 +111,12 @@ app.use(
   )
 );
 
-// ==========================================
 // LOGIN + REGISTER ROUTES
-// ==========================================
 
 app.use("/api", authRoutes);
 
-// ==========================================
+
 // SAVE GAME SCORE TO MYSQL
-// ==========================================
 
 app.post("/api/scores", async (req, res) => {
 
@@ -203,9 +194,7 @@ app.post("/api/scores", async (req, res) => {
 
 });
 
-// ==========================================
 // GET ALL GAME SCORES
-// ==========================================
 
 app.get("/api/scores", async (req, res) => {
 
@@ -243,9 +232,7 @@ app.get("/api/scores", async (req, res) => {
 
 });
 
-// ==========================================
 // TOP 10 LEADERBOARD
-// ==========================================
 
 app.get("/api/leaderboard", async (req, res) => {
 
@@ -282,9 +269,8 @@ app.get("/api/leaderboard", async (req, res) => {
 
 });
 
-// ==========================================
+
 // SERVER HEALTH CHECK
-// ==========================================
 
 app.get("/api/health", (req, res) => {
 
@@ -296,9 +282,7 @@ app.get("/api/health", (req, res) => {
 
 });
 
-// ==========================================
 // 404 ERROR HANDLER
-// ==========================================
 
 app.use((req, res) => {
 
@@ -310,16 +294,12 @@ app.use((req, res) => {
 
 });
 
-// ==========================================
 // START SERVER
-// ==========================================
 
 const server = app.listen(PORT, () => {
 
   console.log("");
-  console.log("====================================");
   console.log("  OCEAN POLLUTION CLEANER SERVER");
-  console.log("====================================");
 
   console.log(
     `Server: http://localhost:${PORT}`
@@ -357,14 +337,10 @@ const server = app.listen(PORT, () => {
     `Health: http://localhost:${PORT}/api/health`
   );
 
-  console.log("====================================");
-  console.log("");
 
 });
 
-// ==========================================
 // SERVER ERROR HANDLING
-// ==========================================
 
 server.on("error", (error) => {
 
