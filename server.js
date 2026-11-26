@@ -9,6 +9,8 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const crypto = require("crypto");
+const session = require("express-session");
 
 // Database Connection
 const db = require("./db");
@@ -21,6 +23,13 @@ const app = express();
 
 // Server Port
 const PORT = Number(process.env.PORT) || 3002;
+
+if (
+  process.env.NODE_ENV === "production" &&
+  !process.env.SESSION_SECRET
+) {
+  throw new Error("SESSION_SECRET must be set in production");
+}
 
 
 // MIDDLEWARE
@@ -35,6 +44,33 @@ app.use(
     extended: true
   })
 );
+
+app.use(
+  session({
+    name: "ocean.sid",
+    secret:
+      process.env.SESSION_SECRET ||
+      crypto.randomBytes(32).toString("hex"),
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production"
+    }
+  })
+);
+
+app.use((req, res, next) => {
+  if (
+    ["/home.html", "/game.html"].includes(req.path) &&
+    !req.session.user
+  ) {
+    return res.redirect("/login.html");
+  }
+
+  next();
+});
 
 // FISH API INTEGRATION
 
@@ -118,15 +154,24 @@ app.use("/api", authRoutes);
 
 // SAVE GAME SCORE TO MYSQL
 
-app.post("/api/scores", async (req, res) => {
+app.post("/api/scores", (req, res, next) => {
+  if (!req.session.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in to save a score"
+    });
+  }
+
+  next();
+}, async (req, res) => {
 
   try {
 
     const {
-      name,
       score,
       treasure_box
     } = req.body;
+    const name = req.session.user.username;
 
     // Validate input
     if (

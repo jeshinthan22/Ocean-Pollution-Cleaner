@@ -4,18 +4,33 @@
    HOME PAGE
 ====================================== */
 
-// Check player login
-const playerName = sessionStorage.getItem("oceanPlayer");
+let authenticatedPlayerName = "";
 
-if (!playerName) {
-  window.location.replace("login.html");
-} else {
-  document.getElementById("playerName").textContent =
-    playerName;
+fetch("/api/session", { cache: "no-store" })
+  .then(async response => {
+    if (response.status === 401) {
+      window.location.replace("login.html");
+      return null;
+    }
 
-  document.getElementById("navUsername").textContent =
-    playerName;
-}
+    if (!response.ok) {
+      throw new Error("Unable to verify login session");
+    }
+
+    return response.json();
+  })
+  .then(data => {
+    if (!data) return;
+
+    authenticatedPlayerName = data.user.username;
+    document.getElementById("playerName").textContent =
+      authenticatedPlayerName;
+    document.getElementById("navUsername").textContent =
+      authenticatedPlayerName;
+  })
+  .catch(error => {
+    console.error("Session check failed:", error);
+  });
 
 /* PLAY GAME */
 
@@ -27,13 +42,21 @@ document.getElementById("playBtn")
 /* LOGOUT */
 
 document.getElementById("logoutBtn")
-  .addEventListener("click", () => {
+  .addEventListener("click", async () => {
+    try {
+      const response = await fetch("/api/logout", {
+        method: "POST"
+      });
 
-    sessionStorage.removeItem("oceanPlayer");
-    sessionStorage.removeItem("oceanUserId");
+      if (!response.ok) {
+        throw new Error("Logout request failed");
+      }
 
-    window.location.replace("login.html");
-
+      window.location.replace("login.html");
+    } catch (error) {
+      console.error("Logout failed:", error);
+      alert("Could not log out. Please try again.");
+    }
   });
 
 /* HOW TO PLAY MODAL */
@@ -161,17 +184,10 @@ plantIcons.forEach((icon, index) => {
   }
 
   function getPlayerName() {
-    return (
-      sessionStorage.getItem("oceanPlayer") ||
-      localStorage.getItem("username") ||
-      localStorage.getItem("name") ||
-      "Guest"
-    ).trim();
+    return authenticatedPlayerName;
   }
 
-  // ========================================
   // LEADERBOARD
-  // ========================================
 
   async function loadLeaderboard() {
     const tbody = $stats("leaderboardBody");

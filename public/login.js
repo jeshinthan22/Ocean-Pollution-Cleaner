@@ -64,17 +64,6 @@ loginForm.addEventListener("submit", async (event) => {
     const data = await response.json();
 
     if (response.ok && data.success) {
-
-      sessionStorage.setItem(
-        "oceanPlayer",
-        data.user.username
-      );
-
-      sessionStorage.setItem(
-        "oceanUserId",
-        String(data.user.id)
-      );
-
       message.style.color = "#70ffb3";
 
       message.textContent = "Login Successful!";

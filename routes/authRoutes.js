@@ -92,6 +92,31 @@ router.post("/login", async (req, res) => {
       });
     }
 
+    await new Promise((resolve, reject) => {
+      req.session.regenerate(error => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve();
+        }
+      });
+    });
+
+    req.session.user = {
+      id: user.id,
+      username: user.username
+    };
+
+    await new Promise((resolve, reject) => {
+      req.session.save(error => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve();
+        }
+      });
+    });
+
     res.json({
       success: true,
       message: "Login successful!",
@@ -109,6 +134,45 @@ router.post("/login", async (req, res) => {
       message: "Login failed"
     });
   }
+});
+
+// CURRENT SESSION
+router.get("/session", (req, res) => {
+  if (!req.session.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Not logged in"
+    });
+  }
+
+  res.json({
+    success: true,
+    user: req.session.user
+  });
+});
+
+// LOGOUT
+router.post("/logout", (req, res) => {
+  req.session.destroy(error => {
+    if (error) {
+      console.error("Logout failed:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Logout failed"
+      });
+    }
+
+    res.clearCookie("ocean.sid", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production"
+    });
+
+    res.json({
+      success: true,
+      message: "Logged out"
+    });
+  });
 });
 
 module.exports = router;

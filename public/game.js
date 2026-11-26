@@ -60,7 +60,7 @@ let collected = new Set();
 
 let boostTime = 0;
 let boostPickup = null;
-let nextBoost = 30;
+let nextBoost = 50;
 let pendingBoosts = 0;
 
 let treasure = null;
@@ -594,7 +594,7 @@ sharks = [{
 
   boostTime = 0;
   boostPickup = null;
-  nextBoost = 30;
+  nextBoost = 50;
   pendingBoosts = 0;
 
   treasure = null;
@@ -640,7 +640,7 @@ function updateHUD() {
 
   if (boostTime > 0) {
     $("boostStatus").textContent =
-      `⚡ ×2 SPEED ${boostTime.toFixed(1)}s`;
+      "⚡ ×2 SPEED ACTIVE";
 
   } else if (boostPickup) {
     $("boostStatus").textContent =
@@ -900,7 +900,7 @@ function addPoints(points) {
 
   while (score >= nextBoost) {
     pendingBoosts++;
-    nextBoost += 30;
+    nextBoost += 100;
   }
 
   while (score >= nextTreasure) {
@@ -1106,13 +1106,6 @@ function submitPuzzle() {
 
 
 async function saveGameScore() {
-
-  const name = (
-    sessionStorage.getItem("oceanPlayer") ||
-    localStorage.getItem("username") ||
-    "Guest"
-  ).trim() || "Guest";
-
   try {
 
     const response = await fetch("/api/scores", {
@@ -1124,7 +1117,6 @@ async function saveGameScore() {
       },
 
       body: JSON.stringify({
-        name: name,
         score: score,
         treasure_box: completedTreasures
       })
@@ -1715,23 +1707,33 @@ function drawBoostGlow(time) {
 
   ctx.save();
 
-  ctx.strokeStyle =
-    "rgba(255,223,77,.7)";
+  const radius = 65 + Math.sin(time * 9) * 3;
+  const progress = boostTime / BOOST_DURATION;
 
-  ctx.lineWidth = 3;
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = "#ffe15b";
-
+  ctx.lineWidth = 5;
   ctx.beginPath();
-
   ctx.arc(
     p.x,
     p.y,
-    65 + Math.sin(time * 9) * 5,
+    radius,
     0,
     TAU
   );
+  ctx.strokeStyle = "rgba(255, 223, 77, .22)";
+  ctx.stroke();
 
+  ctx.beginPath();
+  ctx.arc(
+    p.x,
+    p.y,
+    radius,
+    -Math.PI / 2,
+    -Math.PI / 2 + TAU * progress
+  );
+  ctx.strokeStyle = "rgba(255, 223, 77, .9)";
+  ctx.shadowBlur = 20;
+  ctx.shadowColor = "#ffe15b";
+  ctx.lineCap = "round";
   ctx.stroke();
   ctx.restore();
 }
