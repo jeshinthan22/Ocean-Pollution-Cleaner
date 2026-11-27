@@ -12,8 +12,9 @@ const TILE = 850;
 const GARBAGE_COUNT = 8;
 const NORMAL_SPEED = 260;
 const BOOST_SPEED = 520;
-const BOOST_DURATION = 15;
+const BOOST_DURATION = 6;
 const TREASURE_REWARD = 50;
+const SUBMARINE_SCORE = 500;
 
 const assetPaths = {
   ocean: "images/ocean-background.jpg",
@@ -43,6 +44,8 @@ let W, H;
 let player;
 let camera;
 let sharks = [];
+let submarine = null;
+let submarineTriggered = false;
 let completedTreasures = 0;
 
 let score = 0;
@@ -164,6 +167,59 @@ function initAudio() {
   } catch (error) {
     console.warn("Audio unavailable", error);
   }
+}
+
+function updateSubmarine(dt) {
+  if (!submarine) return;
+
+  submarine.y = H * 0.22;
+
+  if (submarine.phase === "arriving") {
+    submarine.x = Math.min(
+      W * 0.22,
+      submarine.x + 420 * dt
+    );
+
+    if (submarine.x >= W * 0.22) {
+      submarine.phase = "attacking";
+    }
+  }
+
+  for (let i = submarine.shots.length - 1; i >= 0; i--) {
+    const shot = submarine.shots[i];
+    const target = screen(player.x, player.y);
+    const dx = target.x - shot.x;
+    const dy = target.y - shot.y;
+    const dist = Math.hypot(dx, dy);
+    const move = 1000 * dt;
+
+    if (dist <= move + 18) {
+      submarine.shots = [];
+      hearts--;
+      submarine.cooldown = 2;
+      notify(`🚤 Torpedo hit! ${hearts} hearts left`, 2500);
+
+      if (hearts <= 0) {
+        endGame();
+      }
+      return;
+    }
+
+    shot.x += dx / dist * move;
+    shot.y += dy / dist * move;
+  }
+
+  if (submarine.phase === "attacking") {
+    submarine.cooldown -= dt;
+
+    if (submarine.shots.length === 0 && submarine.cooldown <= 0) {
+      submarine.shots.push({
+        x: submarine.x + 62,
+        y: submarine.y
+      });
+    }
+  }
+
 }
 
 function playSound(type) {
@@ -356,6 +412,69 @@ function drawSmallFish(a, time) {
   ctx.fillStyle = "#182c38";
   ctx.beginPath();
   ctx.arc(s * 0.47, -s * 0.1, s * 0.06, 0, TAU);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawSubmarine(time) {
+  if (!submarine) return;
+
+  for (const shot of submarine.shots) {
+    ctx.save();
+    ctx.translate(shot.x, shot.y);
+    ctx.rotate(Math.atan2(
+      screen(player.x, player.y).y - shot.y,
+      screen(player.x, player.y).x - shot.x
+    ));
+    ctx.fillStyle = "#ffd166";
+    ctx.shadowColor = "#ffb703";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(12, 0);
+    ctx.lineTo(-8, -5);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(-8, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.translate(
+    submarine.x,
+    submarine.y + Math.sin(time * 4) * 4
+  );
+  ctx.fillStyle = "#164e63";
+  ctx.strokeStyle = "#b8f3ff";
+  ctx.lineWidth = 3;
+  ctx.shadowColor = "rgba(45, 212, 255, 0.65)";
+  ctx.shadowBlur = 18;
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 62, 22, 0, 0, TAU);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#38bdf8";
+  ctx.fillRect(-18, -35, 29, 15);
+  ctx.beginPath();
+  ctx.arc(-10, -27, 8, Math.PI, TAU);
+  ctx.fill();
+
+  ctx.fillStyle = "#d9faff";
+  ctx.beginPath();
+  ctx.arc(-8, -27, 3.5, 0, TAU);
+  ctx.arc(2, -27, 3.5, 0, TAU);
+  ctx.fill();
+
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath();
+  ctx.moveTo(60, -4);
+  ctx.lineTo(72, 0);
+  ctx.lineTo(60, 4);
+  ctx.closePath();
   ctx.fill();
 
   ctx.restore();
@@ -582,6 +701,8 @@ sharks = [{
   facing: -1,
   speed: 125
 }];
+submarine = null;
+submarineTriggered = false;
 
   pointerX = W / 2;
   pointerY = H / 2;
@@ -897,6 +1018,18 @@ function addPoints(points) {
   if (points <= 0) return;
 
   score += points;
+
+  if (score >= SUBMARINE_SCORE && !submarineTriggered) {
+    submarineTriggered = true;
+    submarine = {
+      x: -140,
+      y: H * 0.22,
+      phase: "arriving",
+      cooldown: 0,
+      shots: []
+    };
+    notify("🚤 Submarine incoming! It's targeting your fish.", 4000);
+  }
 
   while (score >= nextBoost) {
     pendingBoosts++;
@@ -1240,7 +1373,8 @@ function update(dt, time) {
 
   // Multiple killer fish
   if (!puzzleOpen) {
-    updateSharks(dt);
+    updateSubmarine(dt);
+    if (running) updateSharks(dt);
   }
 
   updateHUD();
@@ -1787,6 +1921,7 @@ function draw(time) {
 
   drawBoostGlow(time);
   drawEffects();
+  drawSubmarine(time);
 
   if (
     hintUntil &&
