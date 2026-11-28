@@ -49,15 +49,19 @@ app.use(
 app.use(
   session({
     name: "ocean.sid",
-    secret:
-      process.env.SESSION_SECRET ||
-      crypto.randomBytes(32).toString("hex"),
+
+    secret: process.env.SESSION_SECRET,
+
     resave: false,
     saveUninitialized: false,
+
+    proxy: true,
+
     cookie: {
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production"
+      maxAge: 24 * 60 * 60 * 1000
     }
   })
 );
