@@ -20,6 +20,7 @@ const authRoutes = require("./routes/authRoutes");
 
 // Create Express Application
 const app = express();
+app.set("trust proxy", 1);
 
 // Server Port
 const PORT = Number(process.env.PORT) || 3002;
