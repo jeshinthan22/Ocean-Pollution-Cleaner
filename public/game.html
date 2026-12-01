@@ -3,87 +3,226 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
+
   <title>Ocean Pollution Cleaner — Realistic 2D</title>
+
   <link rel="stylesheet" href="game.css">
 </head>
+
 <body>
 
+<!-- OCEAN GAME CANVAS -->
 <canvas id="ocean"></canvas>
 
+
+<!-- GAME HUD -->
 <header class="hud">
-  <div class="pill">⭐ <span id="score">0</span></div>
-  <div class="pill" id="hearts">❤️❤️❤️</div>
+
+  <!-- Score -->
   <div class="pill">
-    🌊 <span id="zone">Coral Reef</span>
+    ⭐ <span id="score">0</span>
   </div>
+
+  <!-- Hearts -->
+  <div class="pill" id="hearts">
+    ❤️❤️❤️
+  </div>
+
+  <!-- Selected Ocean -->
+  <div class="pill">
+    🌊 <span id="oceanName">Pacific Ocean</span>
+  </div>
+
+  <!-- Current Level -->
+  <div class="pill">
+    🏆 Level <span id="level">1</span>
+  </div>
+
+  <!-- Current Zone -->
+  <div class="pill">
+    📍 <span id="zone">Coral Reef</span>
+  </div>
+
+  <!-- Speed Boost -->
   <div class="pill boost" id="boostStatus">
     ⚡ Boost at 50
   </div>
-  <button id="pauseBtn">⏸ Pause</button>
-  <button id="homeBtn">⌂ Home</button>
+
+  <!-- Pause Button -->
+  <button id="pauseBtn">
+    ⏸ Pause
+  </button>
+
+  <!-- Home Button -->
+  <button id="homeBtn">
+    ⌂ Home
+  </button>
+
 </header>
 
+
+<!-- GAME INSTRUCTIONS -->
 <div class="hint" id="hint">
   Move your mouse or finger to swim •
   Collect trash • Avoid the shark
 </div>
 
+
+<!-- START GAME SCREEN -->
 <div class="overlay" id="startOverlay">
+
   <section class="panel">
-    <h1>OCEAN POLLUTION CLEANER</h1>
+
+    <h1>
+      OCEAN POLLUTION CLEANER
+    </h1>
+
+    <!-- Selected Ocean Name -->
+    <h2 id="selectedOceanTitle">
+      Pacific Ocean
+    </h2>
+
+    <!-- Ocean Description -->
+    <p id="selectedOceanDescription">
+      Clean the ocean and protect marine life!
+    </p>
+
     <p>
       Explore the ocean, collect pollution
       and survive the shark.
     </p>
+
     <p>
       🗑️ +5 points &nbsp;
       ❤️ 3 lives &nbsp;
       ⚡ First boost at 50 points, then every 100
     </p>
-    <button id="startBtn" class="primary">
+
+    <p>
+      🎁 First Treasure → Level 2
+    </p>
+
+    <p>
+      🎁 Second Treasure → Level 3
+    </p>
+
+    <button
+      id="startBtn"
+      class="primary">
       ▶ START GAME
     </button>
+
   </section>
+
 </div>
 
-<div class="overlay hidden" id="puzzleOverlay">
-  <section class="panel">
-    <h2>🏴‍☠️ Treasure Challenge</h2>
-    <p>Count the fish below:</p>
-    <div id="fishPuzzle" class="fish-puzzle"></div>
 
-    <label for="answer">How many fish?</label>
+<!-- LEVEL UP SCREEN -->
+<div class="overlay hidden" id="levelUpOverlay">
+
+  <section class="panel">
+
+    <h1>
+      🎉 LEVEL UP!
+    </h1>
+
+    <h2>
+      Welcome to Level
+      <span id="newLevel">2</span>
+    </h2>
+
+    <p>
+      Great job! Keep collecting garbage
+      and protecting marine life.
+    </p>
+
+    <button
+      id="continueLevelBtn"
+      class="primary">
+      ▶ CONTINUE
+    </button>
+
+  </section>
+
+</div>
+
+
+<!-- TREASURE PUZZLE SCREEN -->
+<div class="overlay hidden" id="puzzleOverlay">
+
+  <section class="panel">
+
+    <h2>
+      🏴‍☠️ Treasure Challenge
+    </h2>
+
+    <p>
+      Count the fish below:
+    </p>
+
+    <div
+      id="fishPuzzle"
+      class="fish-puzzle">
+    </div>
+
+    <label for="answer">
+      How many fish?
+    </label>
+
     <input
       id="answer"
       type="number"
       min="1"
       max="15"
-      inputmode="numeric"
-    >
+      inputmode="numeric">
 
-    <button id="answerBtn" class="primary">
+    <button
+      id="answerBtn"
+      class="primary">
       SUBMIT ANSWER
     </button>
+
     <p id="puzzleMessage"></p>
+
   </section>
+
 </div>
 
+
+<!-- GAME OVER SCREEN -->
 <div class="overlay hidden" id="gameOverOverlay">
+
   <section class="panel">
-    <h1>GAME OVER</h1>
+
+    <h1>
+      GAME OVER
+    </h1>
+
     <p>
       Your score:
       <strong id="finalScore">0</strong>
     </p>
-    <button id="restartBtn" class="primary">
+
+    <button
+      id="restartBtn"
+      class="primary">
       ↻ PLAY AGAIN
     </button>
-    <button id="backBtn">⌂ HOME</button>
+
+    <button id="backBtn">
+      ⌂ HOME
+    </button>
+
   </section>
+
 </div>
 
+
+<!-- GAME JAVASCRIPT -->
 <script src="game.js" defer></script>
+
 </body>
 </html>

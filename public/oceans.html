@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Ocean | Ocean Pollution Cleaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="oceans.css">
+</head>
+<body>
+  <div class="ocean">
+    <div class="sun-rays" aria-hidden="true"></div>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+    <div class="swimmer fish-one" aria-hidden="true"><span>🐠</span></div>
+    <div class="swimmer fish-two reverse" aria-hidden="true"><span>🐟</span></div>
+    <div class="swimmer fish-three" aria-hidden="true"><span>🐡</span></div>
+    <div class="swimmer dolphin" aria-hidden="true"><span>🐬</span></div>
+    <div class="swimmer turtle reverse" aria-hidden="true"><span>🐢</span></div>
+    <div class="swimmer fish-four reverse" aria-hidden="true"><span>🐠</span></div>
+    <div class="swimmer fish-five" aria-hidden="true"><span>🐟</span></div>
+
+    <main class="container">
+      <header class="page-heading">
+        <div class="heading-icon" aria-hidden="true">🌊</div>
+        <h1>Choose Your Ocean</h1>
+        <p class="subtitle">Select an ocean and start cleaning!</p>
+      </header>
+
+      <section class="ocean-grid" aria-label="Available oceans">
+        <button class="ocean-card" data-ocean="pacific">
+          <img src="images/pacific.png"
+               alt="Pacific Ocean">
+          <h2>Pacific Ocean</h2>
+        </button>
+
+        <button class="ocean-card" data-ocean="atlantic">
+          <img src="images/atlantic.png"
+               alt="Atlantic Ocean">
+          <h2>Atlantic Ocean</h2>
+        </button>
+
+        <button class="ocean-card" data-ocean="indian">
+          <img src="images/indian.png"
+               alt="Indian Ocean">
+          <h2>Indian Ocean</h2>
+        </button>
+
+        <button class="ocean-card" data-ocean="antarctic">
+          <img src="images/antarctic.png"
+               alt="Antarctic Ocean">
+          <h2>Antarctic Ocean</h2>
+        </button>
+
+        <button class="ocean-card" data-ocean="arctic">
+          <img src="images/arctic.png"
+               alt="Arctic Ocean">
+          <h2>Arctic Ocean</h2>
+        </button>
+      </section>
+
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        ← Back to Home
+      </button>
+    </main>
+
+    <div class="treasure-container" aria-hidden="true">
+      <img src="images/treasure-box.png" alt="" class="treasure-image">
+      <div class="treasure-glow"></div>
+    </div>
+
+    <div class="seabed" aria-hidden="true">
+      <div class="plants" id="plants"></div>
+      <div class="sand"></div>
+    </div>
+  </div>
+
+  <script src="oceans.js"></script>
+</body>
+</html>

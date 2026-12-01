@@ -36,7 +36,7 @@ fetch("/api/session", { cache: "no-store" })
 
 document.getElementById("playBtn")
   .addEventListener("click", () => {
-    window.location.href = "game.html";
+    window.location.href = "oceans.html";
   });
 
 /* LOGOUT */

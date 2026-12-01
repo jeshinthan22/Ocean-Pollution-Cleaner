@@ -32,6 +32,9 @@ if (
   throw new Error("SESSION_SECRET must be set in production");
 }
 
+const sessionSecret =
+  process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+
 
 // MIDDLEWARE
 
@@ -50,7 +53,7 @@ app.use(
   session({
     name: "ocean.sid",
 
-    secret: process.env.SESSION_SECRET,
+    secret: sessionSecret,
 
     resave: false,
     saveUninitialized: false,

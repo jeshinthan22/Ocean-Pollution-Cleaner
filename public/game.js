@@ -16,6 +16,65 @@ const BOOST_DURATION = 6;
 const TREASURE_REWARD = 50;
 const SUBMARINE_SCORE = 500;
 
+const oceanOptions = {
+  pacific: {
+    name: "Pacific Ocean",
+    description: "Explore the vast Pacific and protect its marine life.",
+    backgroundImage: "images/pacific.png",
+    backgroundTint: "rgba(0, 155, 220, 0.18)",
+    sand: ["#e9ca8a", "#9d704b"],
+    garbage: ["bottle", "bag", "can"],
+    garbageName: "plastic bottles, bags and metal cans"
+  },
+  atlantic: {
+    name: "Atlantic Ocean",
+    description: "Clean the deep blue Atlantic Ocean.",
+    backgroundImage: "images/atlantic.png",
+    backgroundTint: "rgba(35, 75, 190, 0.24)",
+    sand: ["#d9c79a", "#77745e"],
+    garbage: ["can", "net", "bottle"],
+    garbageName: "metal cans, fishing nets and plastic bottles"
+  },
+  indian: {
+    name: "Indian Ocean",
+    description: "Protect the warm waters of the Indian Ocean.",
+    backgroundImage: "images/indian.png",
+    backgroundTint: "rgba(0, 190, 145, 0.2)",
+    sand: ["#f0d195", "#a77a4e"],
+    garbage: ["can", "bag", "bottle"],
+    garbageName: "metal cans, bags and water bottles"
+  },
+  antarctic: {
+    name: "Antarctic Ocean",
+    description: "Clean the icy Antarctic waters.",
+    backgroundImage: "images/antarctic.png",
+    backgroundTint: "rgba(150, 220, 255, 0.3)",
+    sand: ["#d9e7e8", "#849ca3"],
+    garbage: ["net", "can", "rope"],
+    garbageName: "fishing nets, metal cans and rope"
+  },
+  arctic: {
+    name: "Arctic Ocean",
+    description: "Keep the cold Arctic Ocean clean.",
+    backgroundImage: "images/arctic.png",
+    backgroundTint: "rgba(75, 125, 255, 0.26)",
+    sand: ["#d4dce0", "#78899a"],
+    garbage: ["bottle", "wrapper", "rope"],
+    garbageName: "plastic bottles, food wrappers and rope"
+  }
+};
+
+const requestedOcean = new URLSearchParams(
+  window.location.search
+).get("ocean")?.toLowerCase();
+const oceanId = Object.prototype.hasOwnProperty.call(
+  oceanOptions,
+  requestedOcean
+)
+  ? requestedOcean
+  : "pacific";
+const ocean = oceanOptions[oceanId];
+
 const assetPaths = {
   ocean: "images/ocean-background.jpg",
   fish: "images/player-fish.png",
@@ -35,6 +94,9 @@ for (const [key, path] of Object.entries(assetPaths)) {
   images[key].src = path;
 }
 
+const oceanBackground = new Image();
+oceanBackground.src = ocean.backgroundImage;
+
 function ready(key) {
   return images[key]?.complete &&
          images[key].naturalWidth > 0;
@@ -47,6 +109,7 @@ let sharks = [];
 let submarine = null;
 let submarineTriggered = false;
 let completedTreasures = 0;
+let level = 1;
 
 let score = 0;
 let hearts = 3;
@@ -692,6 +755,7 @@ function reset() {
   camera = { x: 0, y: 0 };
 
   completedTreasures = 0;
+  level = 1;
 
 // Game starts with 1 Killer Fish
 sharks = [{
@@ -735,11 +799,12 @@ submarineTriggered = false;
   createSeaAnimals();
 
   $("startOverlay").classList.remove("hidden");
+  $("levelUpOverlay").classList.add("hidden");
   $("puzzleOverlay").classList.add("hidden");
   $("gameOverOverlay").classList.add("hidden");
 
   $("hint").textContent =
-    "Collect trash • Avoid sharks • Explore ocean";
+    `Collect ${ocean.garbageName} • Avoid sharks • Explore ocean`;
 
   lastTime = performance.now();
 
@@ -757,6 +822,11 @@ function updateHUD() {
     "❤️".repeat(hearts) +
     "🖤".repeat(3 - hearts);
 
+  $("oceanName").textContent = ocean.name;
+  $("selectedOceanTitle").textContent = ocean.name;
+  $("selectedOceanDescription").textContent =
+    `${ocean.description} Collect ${ocean.garbageName} to clean it.`;
+  $("level").textContent = level;
   $("zone").textContent = zones[zoneIndex()];
 
   if (boostTime > 0) {
@@ -792,7 +862,6 @@ function getChunk(cx, cy) {
   }
 
   const trash = [];
-  const types = ["bottle", "bag", "can"];
 
   for (let i = 0; i < GARBAGE_COUNT; i++) {
     trash.push({
@@ -806,11 +875,7 @@ function getChunk(cx, cy) {
         rand(cx, cy * 19 + i, 2) *
         (TILE - 140),
 
-      type: types[
-        Math.floor(
-          rand(cx + i, cy - i, 3) * 3
-        )
-      ]
+      type: ocean.garbage[i % ocean.garbage.length]
     });
   }
 
@@ -1208,6 +1273,14 @@ function submitPuzzle() {
     // ====================================
 
     completedTreasures++;
+    const reachedNewLevel = level < 3;
+
+    if (reachedNewLevel) {
+      level++;
+      $("newLevel").textContent = level;
+    }
+
+    updateHUD();
 
     const killerFishCount =
       completedTreasures * 2;
@@ -1223,6 +1296,12 @@ function submitPuzzle() {
 
       spawnKillerFish(killerFishCount);
       spawnTreasure();
+
+      if (reachedNewLevel) {
+        paused = true;
+        $("levelUpOverlay").classList.remove("hidden");
+        updateHUD();
+      }
 
     }, 800);
 
@@ -1401,8 +1480,12 @@ function drawBackground(time) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, W, H);
 
-  if (ready("ocean")) {
-    const img = images.ocean;
+  const img = oceanBackground.complete &&
+    oceanBackground.naturalWidth > 0
+    ? oceanBackground
+    : images.ocean;
+
+  if (img.complete && img.naturalWidth > 0) {
 
     const scale = Math.max(
       H / img.height,
@@ -1430,6 +1513,9 @@ function drawBackground(time) {
       );
     }
   }
+
+  ctx.fillStyle = ocean.backgroundTint;
+  ctx.fillRect(0, 0, W, H);
 
   // Sunlight rays
   ctx.save();
@@ -1516,8 +1602,8 @@ function drawSeabed(time) {
     0, floorY, 0, H
   );
 
-  sand.addColorStop(0, "#d9bd83");
-  sand.addColorStop(1, "#8c704a");
+  sand.addColorStop(0, ocean.sand[0]);
+  sand.addColorStop(1, ocean.sand[1]);
 
   ctx.fillStyle = sand;
   ctx.fillRect(0, floorY, W, 43);
@@ -1633,7 +1719,10 @@ function drawTrash(g, time) {
     const emoji = {
       bottle: "🧴",
       bag: "🛍️",
-      can: "🥫"
+      can: "🥫",
+      net: "🕸️",
+      rope: "🪢",
+      wrapper: "🍬"
     };
 
     ctx.font = "38px sans-serif";
@@ -1930,7 +2019,7 @@ function draw(time) {
     hintUntil = 0;
 
     $("hint").textContent =
-      "Collect trash • Avoid sharks • Explore ocean";
+      `Collect ${ocean.garbageName} • Avoid sharks • Explore ocean`;
   }
 }
 
@@ -2008,6 +2097,12 @@ $("pauseBtn").onclick = () => {
   if (!running || puzzleOpen) return;
 
   paused = !paused;
+  updateHUD();
+};
+
+$("continueLevelBtn").onclick = () => {
+  paused = false;
+  $("levelUpOverlay").classList.add("hidden");
   updateHUD();
 };
 

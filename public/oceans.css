@@ -1,0 +1,376 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Outfit", Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.ocean {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(185, 250, 255, 0.85), transparent 45%),
+    linear-gradient(180deg, #06bce6 0%, #078fc9 30%, #006bb2 60%, #003b7d 100%);
+}
+
+.sun-rays {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background: repeating-conic-gradient(
+    from 250deg at 50% -20%,
+    transparent 0deg 10deg,
+    rgba(255, 255, 255, 0.2) 11deg 13deg,
+    transparent 15deg 25deg
+  );
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px 235px;
+}
+
+.page-heading {
+  margin-bottom: 35px;
+  text-shadow: 0 5px 16px rgba(0, 40, 80, 0.35);
+}
+
+.heading-icon {
+  font-size: 48px;
+  animation: headingFloat 4s ease-in-out infinite;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  margin: 0 0 8px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #d8f8ff;
+  margin: 0;
+  font-size: 17px;
+}
+
+.ocean-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 16px;
+  width: min(100%, 700px);
+  margin: 0 auto;
+}
+
+.ocean-card {
+  grid-column: span 2;
+  justify-self: center;
+  width: min(100%, 205px);
+  padding: 0;
+  border: 2px solid rgba(126, 245, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(0, 53, 105, 0.78);
+  color: white;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 28, 72, 0.3);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.ocean-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.ocean-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.ocean-card:hover {
+  transform: translateY(-7px) scale(1.03);
+  border-color: #b5fffa;
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.55);
+}
+
+.ocean-card:focus-visible,
+.back-btn:focus-visible {
+  outline: 3px solid #fff3a6;
+  outline-offset: 4px;
+}
+
+.ocean-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.ocean-card h2 {
+  font-size: 17px;
+  padding: 13px 8px;
+  margin: 0;
+}
+
+.back-btn {
+  margin-top: 35px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #82ee2f, #0ca94c);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #087c38, 0 10px 24px rgba(0, 30, 80, 0.25);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.swimmer {
+  position: absolute;
+  z-index: 2;
+  left: -150px;
+  pointer-events: none;
+  user-select: none;
+  animation: swimRight var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.swimmer span {
+  display: block;
+  font-size: var(--size);
+  line-height: 1;
+  animation: floatRight 3s ease-in-out infinite;
+}
+
+.swimmer.reverse {
+  left: auto;
+  right: -150px;
+  animation-name: swimLeft;
+}
+
+.swimmer.reverse span {
+  animation-name: floatLeft;
+}
+
+.fish-one { top: 16%; --size: 58px; --duration: 20s; --delay: -6s; }
+.fish-two { top: 34%; --size: 52px; --duration: 24s; --delay: -13s; }
+.fish-three { top: 71%; --size: 48px; --duration: 21s; --delay: -9s; }
+.fish-four { top: 53%; --size: 46px; --duration: 19s; --delay: -8s; }
+.fish-five { top: 84%; --size: 44px; --duration: 26s; --delay: -15s; }
+.dolphin { top: 11%; --size: 78px; --duration: 28s; --delay: -15s; }
+.turtle { top: 66%; --size: 68px; --duration: 33s; --delay: -21s; }
+
+@keyframes swimRight {
+  from { left: -150px; }
+  to { left: calc(100% + 150px); }
+}
+
+@keyframes swimLeft {
+  from { right: -150px; }
+  to { right: calc(100% + 150px); }
+}
+
+@keyframes floatRight {
+  0%, 100% { transform: translateY(0) scaleX(-1); }
+  50% { transform: translateY(-18px) scaleX(-1); }
+}
+
+@keyframes floatLeft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.bubbles {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid rgba(230, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  animation: bubbleRise var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(-115vh); opacity: 0; }
+}
+
+.treasure-container {
+  position: absolute;
+  z-index: 4;
+  right: 4%;
+  bottom: 28px;
+  width: 190px;
+  height: 170px;
+  pointer-events: none;
+  animation: treasureFloat 4s ease-in-out infinite;
+}
+
+.treasure-image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.3));
+}
+
+.treasure-glow {
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  width: 70%;
+  height: 55%;
+  border-radius: 50%;
+  background: rgba(255, 211, 65, 0.4);
+  filter: blur(25px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes treasureFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.seabed {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 125px;
+  pointer-events: none;
+}
+
+.plants {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 10px 17px;
+}
+
+.plant {
+  display: inline-block;
+  font-size: var(--size);
+  line-height: 1;
+  transform-origin: bottom;
+  animation: plantSway var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes plantSway {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+.sand {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(#ffe0a1, #e6b66c);
+  border-radius: 50% 50% 0 0;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 32px 16px 190px;
+  }
+
+  .page-heading {
+    margin-bottom: 26px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .ocean-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ocean-card,
+  .ocean-card:nth-child(4),
+  .ocean-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .ocean-card {
+    width: 100%;
+  }
+
+  .ocean-card img {
+    height: 112px;
+  }
+
+  .ocean-card h2 {
+    font-size: 14px;
+  }
+
+  .treasure-container {
+    right: 2%;
+    bottom: 20px;
+    width: 130px;
+    height: 115px;
+  }
+
+  .seabed {
+    height: 90px;
+  }
+
+  .plant:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-icon,
+  .swimmer,
+  .swimmer span,
+  .bubble,
+  .plant,
+  .treasure-container,
+  .treasure-glow {
+    animation: none;
+  }
+}
