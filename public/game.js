@@ -38,7 +38,7 @@ const oceanOptions = {
   indian: {
     name: "Indian Ocean",
     description: "Protect the warm waters of the Indian Ocean.",
-    backgroundImage: "images/indian.png",
+    backgroundImage: "images/ocean-background.jpg",
     backgroundTint: "rgba(0, 190, 145, 0.2)",
     sand: ["#f0d195", "#a77a4e"],
     garbage: ["can", "bag", "bottle"],
